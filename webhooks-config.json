@@ -1,0 +1,244 @@
+{
+  "webhooks": {
+    "enabled": true,
+    "base_url": "https://aiadult.com/webhooks",
+    "secret_token": "your_webhook_secret_here",
+    "max_connections": 100,
+    "timeout": 30,
+    "retry_attempts": 3,
+    "retry_delay": 5
+  },
+  "endpoints": {
+    "telegram": {
+      "enabled": true,
+      "path": "/telegram",
+      "method": "POST",
+      "rate_limit": "10/minute",
+      "authentication": "secret_token",
+      "description": "Webhook para bot de Telegram"
+    },
+    "stripe": {
+      "enabled": true,
+      "path": "/stripe",
+      "method": "POST",
+      "rate_limit": "100/minute",
+      "authentication": "stripe_signature",
+      "description": "Webhook para pagos de Stripe"
+    },
+    "ai_generation": {
+      "enabled": true,
+      "path": "/ai-generation",
+      "method": "POST",
+      "rate_limit": "20/minute",
+      "authentication": "jwt_token",
+      "description": "Webhook para notificaciones de generación de IA"
+    },
+    "content_upload": {
+      "enabled": true,
+      "path": "/content-upload",
+      "method": "POST",
+      "rate_limit": "50/minute",
+      "authentication": "jwt_token",
+      "description": "Webhook para notificaciones de subida de contenido"
+    },
+    "user_activity": {
+      "enabled": true,
+      "path": "/user-activity",
+      "method": "POST",
+      "rate_limit": "200/minute",
+      "authentication": "jwt_token",
+      "description": "Webhook para actividad de usuarios"
+    },
+    "subscription": {
+      "enabled": true,
+      "path": "/subscription",
+      "method": "POST",
+      "rate_limit": "30/minute",
+      "authentication": "jwt_token",
+      "description": "Webhook para cambios de suscripción"
+    },
+    "payment": {
+      "enabled": true,
+      "path": "/payment",
+      "method": "POST",
+      "rate_limit": "100/minute",
+      "authentication": "jwt_token",
+      "description": "Webhook para notificaciones de pagos"
+    },
+    "notification": {
+      "enabled": true,
+      "path": "/notification",
+      "method": "POST",
+      "rate_limit": "500/minute",
+      "authentication": "jwt_token",
+      "description": "Webhook para notificaciones push"
+    },
+    "analytics": {
+      "enabled": true,
+      "path": "/analytics",
+      "method": "POST",
+      "rate_limit": "1000/minute",
+      "authentication": "api_key",
+      "description": "Webhook para datos de analytics"
+    },
+    "health_check": {
+      "enabled": true,
+      "path": "/health",
+      "method": "GET",
+      "rate_limit": "unlimited",
+      "authentication": "none",
+      "description": "Health check para monitoreo"
+    }
+  },
+  "security": {
+    "cors": {
+      "enabled": true,
+      "allowed_origins": [
+        "https://aiadult.com",
+        "https://www.aiadult.com",
+        "https://api.aiadult.com"
+      ],
+      "allowed_methods": ["GET", "POST", "PUT", "DELETE"],
+      "allowed_headers": ["Content-Type", "Authorization", "X-Webhook-Signature"]
+    },
+    "rate_limiting": {
+      "enabled": true,
+      "default_limit": "100/minute",
+      "burst_limit": 200,
+      "storage": "redis"
+    },
+    "authentication": {
+      "methods": ["jwt_token", "secret_token", "api_key", "stripe_signature"],
+      "jwt_secret": "your_jwt_secret_here",
+      "api_key_header": "X-API-Key"
+    }
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "format": "json",
+    "destination": "file",
+    "file_path": "/var/log/webhooks.log",
+    "max_file_size": "100MB",
+    "backup_count": 5
+  },
+  "monitoring": {
+    "enabled": true,
+    "metrics": {
+      "request_count": true,
+      "response_time": true,
+      "error_rate": true,
+      "rate_limit_hits": true
+    },
+    "alerts": {
+      "high_error_rate": {
+        "threshold": 0.05,
+        "window": "5m",
+        "notification": "slack"
+      },
+      "high_response_time": {
+        "threshold": 5000,
+        "window": "1m",
+        "notification": "email"
+      }
+    }
+  },
+  "integrations": {
+    "slack": {
+      "enabled": true,
+      "webhook_url": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+      "channel": "#webhooks",
+      "notifications": ["errors", "alerts", "summary"]
+    },
+    "discord": {
+      "enabled": false,
+      "webhook_url": "https://discord.com/api/webhooks/YOUR/DISCORD/WEBHOOK",
+      "channel": "webhooks",
+      "notifications": ["errors", "alerts"]
+    },
+    "email": {
+      "enabled": true,
+      "smtp_host": "smtp.aiadult.com",
+      "smtp_port": 587,
+      "smtp_user": "webhooks@aiadult.com",
+      "smtp_password": "your_smtp_password",
+      "recipients": ["admin@aiadult.com", "dev@aiadult.com"]
+    }
+  },
+  "retry_policy": {
+    "enabled": true,
+    "max_attempts": 3,
+    "initial_delay": 1,
+    "max_delay": 60,
+    "backoff_multiplier": 2,
+    "jitter": true
+  },
+  "payload_validation": {
+    "enabled": true,
+    "max_payload_size": "10MB",
+    "required_fields": ["event_type", "timestamp", "data"],
+    "schema_validation": true
+  },
+  "event_types": {
+    "user_registered": {
+      "description": "Usuario se registra",
+      "required_fields": ["user_id", "email", "username"],
+      "optional_fields": ["referral_code", "source"]
+    },
+    "user_login": {
+      "description": "Usuario inicia sesión",
+      "required_fields": ["user_id", "timestamp"],
+      "optional_fields": ["ip_address", "user_agent"]
+    },
+    "ai_generation_started": {
+      "description": "Inicia generación de IA",
+      "required_fields": ["user_id", "prompt", "model", "quality"],
+      "optional_fields": ["style", "parameters"]
+    },
+    "ai_generation_completed": {
+      "description": "Generación de IA completada",
+      "required_fields": ["user_id", "generation_id", "image_url", "metadata"],
+      "optional_fields": ["processing_time", "model_used"]
+    },
+    "ai_generation_failed": {
+      "description": "Generación de IA falló",
+      "required_fields": ["user_id", "generation_id", "error_message"],
+      "optional_fields": ["error_code", "retry_count"]
+    },
+    "content_uploaded": {
+      "description": "Contenido subido",
+      "required_fields": ["user_id", "content_id", "content_type", "file_url"],
+      "optional_fields": ["title", "description", "tags"]
+    },
+    "subscription_created": {
+      "description": "Suscripción creada",
+      "required_fields": ["user_id", "subscription_id", "plan", "amount"],
+      "optional_fields": ["payment_method", "billing_cycle"]
+    },
+    "subscription_updated": {
+      "description": "Suscripción actualizada",
+      "required_fields": ["user_id", "subscription_id", "changes"],
+      "optional_fields": ["previous_plan", "new_plan"]
+    },
+    "subscription_cancelled": {
+      "description": "Suscripción cancelada",
+      "required_fields": ["user_id", "subscription_id", "reason"],
+      "optional_fields": ["cancellation_date", "refund_amount"]
+    },
+    "payment_successful": {
+      "description": "Pago exitoso",
+      "required_fields": ["user_id", "payment_id", "amount", "currency"],
+      "optional_fields": ["payment_method", "transaction_id"]
+    },
+    "payment_failed": {
+      "description": "Pago falló",
+      "required_fields": ["user_id", "payment_id", "error_message"],
+      "optional_fields": ["error_code", "retry_count"]
+    },
+    "user_activity": {
+      "description": "Actividad del usuario",
+      "required_fields": ["user_id", "activity_type", "timestamp"],
+      "optional_fields": ["details", "metadata"]
+    }
+  }
+}

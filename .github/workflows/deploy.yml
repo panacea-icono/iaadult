@@ -1,0 +1,187 @@
+name: Deploy to Heroku
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x]
+        python-version: [3.9, 3.10, 3.11]
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    
+    - name: Use Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install Node.js dependencies
+      run: npm ci
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install -r requirements-dev.txt
+    
+    - name: Run Node.js tests
+      run: npm test -- --coverage --watchAll=false
+    
+    - name: Run Python tests
+      run: |
+        python -m pytest tests/ --cov=src --cov-report=xml
+        python -m flake8 src/
+        python -m mypy src/
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: true
+
+  build-and-deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Node.js 18.x
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18.x
+        cache: 'npm'
+    
+    - name: Use Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.11
+    
+    - name: Install Node.js dependencies
+      run: npm ci
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Build React application
+      run: npm run build
+      env:
+        REACT_APP_API_URL: ${{ secrets.REACT_APP_API_URL }}
+        REACT_APP_WEBHOOK_URL: ${{ secrets.REACT_APP_WEBHOOK_URL }}
+        REACT_APP_STRIPE_PUBLIC_KEY: ${{ secrets.REACT_APP_STRIPE_PUBLIC_KEY }}
+    
+    - name: Deploy to Heroku
+      uses: akhileshns/heroku-deploy@v3.12.14
+      with:
+        heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
+        heroku_app_name: ${{ secrets.HEROKU_APP_NAME }}
+        heroku_email: ${{ secrets.HEROKU_EMAIL }}
+        appdir: "."
+        buildpack: "heroku/nodejs"
+        healthcheck: "https://${{ secrets.HEROKU_APP_NAME }}.herokuapp.com/health"
+        rollbackonhealthcheckfailed: true
+        delay: "10"
+        checkstring: "healthy"
+        procfile: "Procfile"
+        stack: "heroku-22"
+
+  deploy-ai-service:
+    needs: test
+    runs-on: ubuntu-latest
+    # Enable by setting repo variable ENABLE_AI_SERVICE_DEPLOY to 'true'
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_AI_SERVICE_DEPLOY == 'true'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.11
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Deploy AI Service to Heroku
+      uses: akhileshns/heroku-deploy@v3.12.14
+      with:
+        heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
+        heroku_app_name: ${{ secrets.HEROKU_AI_SERVICE_APP_NAME }}
+        heroku_email: ${{ secrets.HEROKU_EMAIL }}
+        appdir: "./ai-service"
+        buildpack: "heroku/python"
+        healthcheck: "https://${{ secrets.HEROKU_AI_SERVICE_APP_NAME }}.herokuapp.com/health"
+        rollbackonhealthcheckfailed: true
+        delay: "10"
+        checkstring: "healthy"
+        procfile: "Procfile"
+        stack: "heroku-22"
+
+  deploy-backend:
+    needs: test
+    runs-on: ubuntu-latest
+    # Enable by setting repo variable ENABLE_BACKEND_DEPLOY to 'true'
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_BACKEND_DEPLOY == 'true'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.11
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Deploy Backend to Heroku
+      uses: akhileshns/heroku-deploy@v3.12.14
+      with:
+        heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
+        heroku_app_name: ${{ secrets.HEROKU_BACKEND_APP_NAME }}
+        heroku_email: ${{ secrets.HEROKU_EMAIL }}
+        appdir: "./backend"
+        buildpack: "heroku/python"
+        healthcheck: "https://${{ secrets.HEROKU_BACKEND_APP_NAME }}.herokuapp.com/health"
+        rollbackonhealthcheckfailed: true
+        delay: "10"
+        checkstring: "healthy"
+        procfile: "Procfile"
+        stack: "heroku-22"
+
+  notify:
+    needs: [build-and-deploy, deploy-ai-service, deploy-backend]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+    - name: Notify deployment status
+      run: |
+        echo "Deployment to Heroku completed!"
+        echo "Status: ${{ job.status }}"
+        echo "Commit: ${{ github.sha }}"
+        echo "Branch: ${{ github.ref }}"
+        echo "Author: ${{ github.actor }}"

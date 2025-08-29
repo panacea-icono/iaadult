@@ -1,0 +1,145 @@
+{
+  "name": "AIAdult Platform",
+  "description": "Plataforma de contenido de adultos con IA - Modelos virtuales rusas y ucranianas",
+  "repository": "https://github.com/aiadult/platform",
+  "logo": "https://aiadult.com/logo.png",
+  "keywords": ["ai", "adult-content", "react", "fastapi", "postgresql", "redis"],
+  "website": "https://aiadult.com",
+  "success_url": "/",
+  "env": {
+    "NODE_ENV": {
+      "description": "Environment for the application",
+      "value": "production"
+    },
+    "REACT_APP_API_URL": {
+      "description": "URL of the backend API",
+      "value": "https://your-app-name.herokuapp.com/api"
+    },
+    "REACT_APP_WEBHOOK_URL": {
+      "description": "URL for webhooks",
+      "value": "https://your-app-name.herokuapp.com/webhooks"
+    },
+    "REACT_APP_STRIPE_PUBLIC_KEY": {
+      "description": "Stripe public key for payments",
+      "required": false
+    },
+    "REACT_APP_GOOGLE_ANALYTICS_ID": {
+      "description": "Google Analytics ID",
+      "required": false
+    },
+    "JWT_SECRET": {
+      "description": "Secret key for JWT tokens",
+      "generator": "secret"
+    },
+    "DATABASE_URL": {
+      "description": "PostgreSQL database URL",
+      "required": true
+    },
+    "REDIS_URL": {
+      "description": "Redis URL for caching",
+      "required": true
+    },
+    "STRIPE_SECRET_KEY": {
+      "description": "Stripe secret key",
+      "required": false
+    },
+    "STRIPE_WEBHOOK_SECRET": {
+      "description": "Stripe webhook secret",
+      "required": false
+    },
+    "AI_API_KEY": {
+      "description": "API key for AI services",
+      "required": false
+    },
+    "HUGGING_FACE_TOKEN": {
+      "description": "Hugging Face API token",
+      "required": false
+    },
+    "SMTP_HOST": {
+      "description": "SMTP host for emails",
+      "required": false
+    },
+    "SMTP_PORT": {
+      "description": "SMTP port",
+      "value": "587"
+    },
+    "SMTP_USER": {
+      "description": "SMTP username",
+      "required": false
+    },
+    "SMTP_PASSWORD": {
+      "description": "SMTP password",
+      "required": false
+    },
+    "WEBHOOK_SECRET": {
+      "description": "Secret for webhook verification",
+      "generator": "secret"
+    },
+    "ELASTICSEARCH_URL": {
+      "description": "Elasticsearch URL for search",
+      "required": false
+    },
+    "SENTRY_DSN": {
+      "description": "Sentry DSN for error tracking",
+      "required": false
+    },
+    "NEW_RELIC_LICENSE_KEY": {
+      "description": "New Relic license key",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "standard-1x"
+    },
+    "worker": {
+      "quantity": 1,
+      "size": "standard-1x"
+    },
+    "ai-service": {
+      "quantity": 1,
+      "size": "performance-m"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql:mini",
+      "as": "DATABASE"
+    },
+    {
+      "plan": "heroku-redis:mini",
+      "as": "REDIS"
+    },
+    {
+      "plan": "papertrail:choklad",
+      "as": "PAPERTRAIL"
+    },
+    {
+      "plan": "heroku-elasticsearch:mini",
+      "as": "ELASTICSEARCH"
+    },
+    {
+      "plan": "heroku-kafka:mini",
+      "as": "KAFKA"
+    }
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "scripts": {
+    "postdeploy": "npm run build && python manage.py migrate"
+  },
+  "stack": "heroku-22",
+  "region": "us",
+  "features": {
+    "runtime-dyno-metadata": {
+      "enabled": true
+    }
+  }
+}

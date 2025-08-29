@@ -1,0 +1,318 @@
+version: '3.8'
+
+services:
+  # Frontend React
+  frontend:
+    build: .
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+      - REACT_APP_API_URL=http://localhost:8000
+      - REACT_APP_WEBHOOK_URL=http://localhost:8001
+    depends_on:
+      - backend
+      - webhook-handler
+    networks:
+      - aiadult-network
+
+  # Backend API
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=your_jwt_secret_here
+      - STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+      - AI_API_KEY=your_ai_api_key_here
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./backend:/app
+      - model-storage:/app/models
+    networks:
+      - aiadult-network
+
+  # Webhook Handler
+  webhook-handler:
+    build:
+      context: ./webhook-handler
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - REDIS_URL=redis://redis:6379
+      - WEBHOOK_SECRET=your_webhook_secret_here
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - aiadult-network
+
+  # Servicio de IA
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - MODEL_PATH=/app/models
+      - AI_API_KEY=your_ai_api_key_here
+      - HUGGING_FACE_TOKEN=your_hf_token_here
+    volumes:
+      - ./ai-service:/app
+      - model-storage:/app/models
+      - /Users/kuchimac/MisModelos:/app/custom-models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - aiadult-network
+
+  # Servicio de Modelos
+  models-service:
+    build:
+      context: ./models-service
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - MODEL_STORAGE_PATH=/app/models
+    volumes:
+      - ./models-service:/app
+      - model-storage:/app/models
+      - /Users/kuchimac/MisModelos:/app/custom-models:ro
+    depends_on:
+      - postgres
+    networks:
+      - aiadult-network
+
+  # Servicio de Contenido
+  content-service:
+    build:
+      context: ./content-service
+      dockerfile: Dockerfile
+    ports:
+      - "8004:8004"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - STORAGE_PATH=/app/storage
+    volumes:
+      - ./content-service:/app
+      - content-storage:/app/storage
+    depends_on:
+      - postgres
+    networks:
+      - aiadult-network
+
+  # Servicio de Búsqueda
+  search-service:
+    build:
+      context: ./search-service
+      dockerfile: Dockerfile
+    ports:
+      - "8005:8005"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+    depends_on:
+      - postgres
+      - elasticsearch
+    networks:
+      - aiadult-network
+
+  # Servicio de Analytics
+  analytics-service:
+    build:
+      context: ./analytics-service
+      dockerfile: Dockerfile
+    ports:
+      - "8006:8006"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - aiadult-network
+
+  # Servicio de Suscripciones
+  subscription-service:
+    build:
+      context: ./subscription-service
+      dockerfile: Dockerfile
+    ports:
+      - "8007:8007"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+      - STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+    depends_on:
+      - postgres
+    networks:
+      - aiadult-network
+
+  # Servicio de Pagos
+  payment-service:
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
+    ports:
+      - "8008:8008"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+      - PAYPAL_CLIENT_ID=your_paypal_client_id
+      - PAYPAL_CLIENT_SECRET=your_paypal_client_secret
+    depends_on:
+      - postgres
+    networks:
+      - aiadult-network
+
+  # Servicio de Notificaciones
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    ports:
+      - "8009:8009"
+    environment:
+      - DATABASE_URL=postgresql://aiadult_user:aiadult_password@postgres:5432/aiadult_db
+      - REDIS_URL=redis://redis:6379
+      - SMTP_HOST=smtp.aiadult.com
+      - SMTP_PORT=587
+      - SMTP_USER=your_smtp_user
+      - SMTP_PASSWORD=your_smtp_password
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - aiadult-network
+
+  # Base de datos PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=aiadult_db
+      - POSTGRES_USER=aiadult_user
+      - POSTGRES_PASSWORD=aiadult_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - aiadult-network
+
+  # Redis para cache y sesiones
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass redis_password
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - aiadult-network
+
+  # Elasticsearch para búsqueda
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks:
+      - aiadult-network
+
+  # Kibana para visualización de datos
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.11.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - aiadult-network
+
+  # Prometheus para métricas
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - aiadult-network
+
+  # Grafana para dashboards
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    depends_on:
+      - prometheus
+    networks:
+      - aiadult-network
+
+  # Nginx reverse proxy
+  nginx-proxy:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx-proxy/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx-proxy/ssl:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - backend
+      - webhook-handler
+    networks:
+      - aiadult-network
+
+volumes:
+  postgres-data:
+  redis-data:
+  elasticsearch-data:
+  prometheus-data:
+  grafana-data:
+  model-storage:
+  content-storage:
+
+networks:
+  aiadult-network:
+    driver: bridge

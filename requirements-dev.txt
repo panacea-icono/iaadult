@@ -1,0 +1,73 @@
+# AIAdult Platform - Dependencias de desarrollo
+# Testing, linting, formateo y herramientas de desarrollo
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+pytest-xdist==3.5.0
+pytest-html==4.1.1
+pytest-benchmark==4.0.0
+factory-boy==3.3.0
+faker==20.1.0
+
+# Linting y formateo
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+flake8-docstrings==1.7.0
+flake8-import-order==0.18.2
+flake8-quotes==0.13.3
+pylint==3.0.3
+mypy==1.7.1
+bandit==1.7.5
+
+# Type checking
+types-requests==2.31.0.10
+types-PyYAML==6.0.12.12
+types-python-dateutil==2.8.19.14
+
+# Documentación
+mkdocs==1.5.3
+mkdocs-material==9.4.8
+mkdocs-autorefs==0.4.0
+mkdocstrings[python]==0.24.0
+
+# Herramientas de desarrollo
+pre-commit==3.6.0
+ipython==8.17.2
+ipdb==0.13.13
+jupyter==1.0.0
+notebook==7.0.6
+
+# Profiling y debugging
+memory-profiler==0.61.0
+line-profiler==4.1.2
+py-spy==0.3.14
+
+# Coverage y reporting
+coverage==7.3.2
+coveralls==3.3.1
+codecov==2.1.13
+
+# Herramientas de seguridad
+safety==2.3.5
+bandit==1.7.5
+semgrep==1.45.0
+
+# Herramientas de base de datos
+pgcli==4.0.1
+redis-cli==0.0.1
+
+# Herramientas de API
+httpie==3.2.2
+insomnia-inso==3.20.0
+
+# Herramientas de monitoreo
+locust==2.17.0
+k6==0.0.1
+
+# Herramientas de Docker
+docker-compose==1.29.2
+dockerfile-parse==2.0.1

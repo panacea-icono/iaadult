@@ -1,0 +1,239 @@
+{
+  "organization": "aiadult",
+  "models": {
+    "custom_models": {
+      "base_path": "/Users/kuchimac/MisModelos",
+      "models": [
+        {
+          "name": "kuchiuya_2000",
+          "type": "lora",
+          "description": "Modelo personalizado Kuchiuya entrenado con 2000 pasos",
+          "files": [
+            "kuchiuya_2000_ema_0,100_lora_f32.ckpt",
+            "kuchiuya_2000_ema_0,050_lora_f32.ckpt",
+            "kuchiuya_2000_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "anime", "kuchiuya"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "kuchiuyas_boy_500",
+          "type": "lora",
+          "description": "Modelo personalizado Kuchiuya's Boy entrenado con 500 pasos",
+          "files": [
+            "kuchiuyas_boy_500_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "anime", "kuchiuya", "boy"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "marilyn_250",
+          "type": "lora",
+          "description": "Modelo personalizado Marilyn entrenado con 250 pasos",
+          "files": [
+            "marilyn_250_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "realistic", "marilyn"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "modelo_latina_250",
+          "type": "lora",
+          "description": "Modelo personalizado Latina entrenado con 250 pasos",
+          "files": [
+            "modelo_latina_250_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "realistic", "latina"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "pies_manos_250",
+          "type": "lora",
+          "description": "Modelo personalizado para pies y manos entrenado con 250 pasos",
+          "files": [
+            "pies_manos_250_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "anatomy", "feet", "hands"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "textura_detalles_250",
+          "type": "lora",
+          "description": "Modelo personalizado para texturas y detalles entrenado con 250 pasos",
+          "files": [
+            "textura_detalles_250_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "texture", "details"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "lora_curly_brown_2000",
+          "type": "lora",
+          "description": "Modelo personalizado para cabello rizado marrón entrenado con 2000 pasos",
+          "files": [
+            "lora_curly_brown_2000_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "hair", "curly", "brown"],
+          "framework": "pytorch",
+          "license": "custom"
+        },
+        {
+          "name": "lora_cleopatra_1000",
+          "type": "lora",
+          "description": "Modelo personalizado Cleopatra entrenado con 1000 pasos",
+          "files": [
+            "lora_cleopatra_1000_lora_f32.ckpt"
+          ],
+          "tags": ["custom", "lora", "historical", "cleopatra"],
+          "framework": "pytorch",
+          "license": "custom"
+        }
+      ],
+      "base_models": [
+        {
+          "name": "realvisxl_v4.0",
+          "type": "base",
+          "description": "RealVisXL v4.0 - Modelo base realista",
+          "files": [
+            "realvisxl_v4.0_f16.ckpt"
+          ],
+          "tags": ["base", "realistic", "realvisxl"],
+          "framework": "pytorch",
+          "license": "commercial"
+        },
+        {
+          "name": "juggernaut_reborn",
+          "type": "base",
+          "description": "Juggernaut Reborn - Modelo base realista",
+          "files": [
+            "juggernaut_reborn_q6p_q8p.ckpt",
+            "juggernaut_reborn_clip_vit_l14_f16.ckpt"
+          ],
+          "tags": ["base", "realistic", "juggernaut"],
+          "framework": "pytorch",
+          "license": "commercial"
+        },
+        {
+          "name": "flux_1_schnell",
+          "type": "base",
+          "description": "Flux 1 Schnell - Modelo base para video",
+          "files": [
+            "flux_1_schnell_q5p.ckpt",
+            "flux_1_schnell_q8p.ckpt.part"
+          ],
+          "tags": ["base", "video", "flux"],
+          "framework": "pytorch",
+          "license": "commercial"
+        }
+      ],
+      "controlnets": [
+        {
+          "name": "controlnet_canny_sdxl",
+          "type": "controlnet",
+          "description": "ControlNet Canny para SDXL",
+          "files": [
+            "controlnet_canny_sdxl_v1.0_mid_f16.ckpt"
+          ],
+          "tags": ["controlnet", "canny", "sdxl"],
+          "framework": "pytorch",
+          "license": "commercial"
+        },
+        {
+          "name": "controlnet_depth",
+          "type": "controlnet",
+          "description": "ControlNet Depth para SDXL",
+          "files": [
+            "depth_anything_v2.0_f16.ckpt"
+          ],
+          "tags": ["controlnet", "depth", "sdxl"],
+          "framework": "pytorch",
+          "license": "commercial"
+        },
+        {
+          "name": "controlnet_inpaint",
+          "type": "controlnet",
+          "description": "ControlNet Inpaint",
+          "files": [
+            "controlnet_inpaint_1.x_v1.1_f16.ckpt"
+          ],
+          "tags": ["controlnet", "inpaint"],
+          "framework": "pytorch",
+          "license": "commercial"
+        }
+      ],
+      "vae_models": [
+        {
+          "name": "sdxl_vae_v1.0",
+          "type": "vae",
+          "description": "VAE para SDXL v1.0",
+          "files": [
+            "sdxl_vae_v1.0_f16.ckpt"
+          ],
+          "tags": ["vae", "sdxl"],
+          "framework": "pytorch",
+          "license": "commercial"
+        },
+        {
+          "name": "flux_1_vae",
+          "type": "vae",
+          "description": "VAE para Flux 1",
+          "files": [
+            "flux_1_vae_f16.ckpt"
+          ],
+          "tags": ["vae", "flux"],
+          "framework": "pytorch",
+          "license": "commercial"
+        }
+      ],
+      "upscalers": [
+        {
+          "name": "realesrgan_x4plus",
+          "type": "upscaler",
+          "description": "RealESRGAN x4+ upscaler",
+          "files": [
+            "realesrgan_x4plus_f16.ckpt"
+          ],
+          "tags": ["upscaler", "realesrgan"],
+          "framework": "pytorch",
+          "license": "commercial"
+        },
+        {
+          "name": "4x_ultrasharp",
+          "type": "upscaler",
+          "description": "4x UltraSharp upscaler",
+          "files": [
+            "4x_ultrasharp_f16.ckpt"
+          ],
+          "tags": ["upscaler", "ultrasharp"],
+          "framework": "pytorch",
+          "license": "commercial"
+        }
+      ]
+    }
+  },
+  "upload_config": {
+    "private": true,
+    "license": "custom",
+    "tags": ["aiadult", "custom-models", "adult-content"],
+    "description": "Colección de modelos personalizados para la plataforma AIAdult",
+    "readme": "README.md"
+  },
+  "api_config": {
+    "token": "hf_your_token_here",
+    "endpoint": "https://huggingface.co/api",
+    "upload_endpoint": "https://huggingface.co/api/repos/create"
+  },
+  "model_manager": {
+    "auto_upload": false,
+    "version_control": true,
+    "backup_enabled": true,
+    "backup_path": "./backups",
+    "metadata_file": "models-metadata.json"
+  }
+}

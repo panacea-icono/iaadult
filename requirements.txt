@@ -1,0 +1,81 @@
+# AIAdult Platform - Dependencias principales
+# Backend API, servicios de IA y utilidades
+
+# Framework web
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+gunicorn==21.2.0
+
+# Base de datos
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg2-binary==2.9.9
+redis==5.0.1
+
+# Autenticación y seguridad
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+python-dotenv==1.0.0
+
+# Procesamiento de imágenes y video
+pillow==10.1.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+scikit-image==0.21.0
+
+# IA y Machine Learning
+torch==2.1.1
+torchvision==0.16.1
+transformers==4.35.2
+diffusers==0.24.0
+accelerate==0.24.1
+safetensors==0.4.0
+
+# Procesamiento de texto
+nltk==3.8.1
+spacy==3.7.2
+textblob==0.17.1
+
+# Tareas asíncronas
+celery==5.3.4
+flower==2.0.1
+
+# Pagos
+stripe==7.8.0
+paypalrestsdk==1.13.1
+
+# Email y notificaciones
+fastapi-mail==1.4.1
+twilio==8.10.0
+
+# Monitoreo y logging
+prometheus-client==0.19.0
+structlog==23.2.0
+sentry-sdk[fastapi]==1.38.0
+
+# Utilidades
+pydantic==2.5.0
+pydantic-settings==2.1.0
+httpx==0.25.2
+aiofiles==23.2.1
+python-dateutil==2.8.2
+pytz==2023.3
+openai==1.40.2
+
+# Cache y sesiones
+aioredis==2.0.1
+cachetools==5.3.2
+
+# Validación y sanitización
+email-validator==2.1.0
+phonenumbers==8.13.25
+
+# Compresión y archivos
+python-magic==0.4.27
+rarfile==4.1
+
+# Testing (opcional para producción)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2

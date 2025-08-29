@@ -1,0 +1,90 @@
+{
+  "bot": {
+    "token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "username": "aiadult_bot",
+    "webhook_url": "https://aiadult.com/webhooks/telegram",
+    "allowed_users": [
+      "YOUR_TELEGRAM_USER_ID"
+    ],
+    "admin_users": [
+      "YOUR_TELEGRAM_USER_ID"
+    ]
+  },
+  "webhook": {
+    "enabled": true,
+    "secret_token": "YOUR_WEBHOOK_SECRET",
+    "max_connections": 40,
+    "drop_pending_updates": true
+  },
+  "ai_generation": {
+    "enabled": true,
+    "max_requests_per_user": 10,
+    "max_requests_per_day": 50,
+    "default_model": "realvisxl_v4.0",
+    "default_style": "photorealistic",
+    "max_image_size": 1024,
+    "supported_formats": ["jpg", "png", "webp"],
+    "quality_presets": {
+      "fast": {
+        "steps": 20,
+        "cfg_scale": 7.0,
+        "sampler": "Euler a"
+      },
+      "standard": {
+        "steps": 30,
+        "cfg_scale": 7.5,
+        "sampler": "DPM++ 2M Karras"
+      },
+      "high": {
+        "steps": 50,
+        "cfg_scale": 8.0,
+        "sampler": "DPM++ 2M Karras"
+      }
+    }
+  },
+  "commands": {
+    "/start": "Bienvenido a AIAdult Bot - Generador de contenido con IA",
+    "/help": "Comandos disponibles y ayuda",
+    "/generate": "Generar imagen con IA (ej: /generate beautiful woman)",
+    "/models": "Ver modelos disponibles",
+    "/styles": "Ver estilos disponibles",
+    "/status": "Estado de tu cuenta y límites",
+    "/settings": "Configurar preferencias",
+    "/admin": "Comandos de administrador"
+  },
+  "content_filters": {
+    "nsfw_enabled": true,
+    "age_verification": true,
+    "content_moderation": true,
+    "blocked_keywords": [
+      "illegal",
+      "harmful",
+      "explicit_minors"
+    ]
+  },
+  "rate_limiting": {
+    "requests_per_minute": 2,
+    "requests_per_hour": 20,
+    "requests_per_day": 100,
+    "burst_limit": 5
+  },
+  "notifications": {
+    "generation_start": true,
+    "generation_complete": true,
+    "generation_failed": true,
+    "daily_limit_reached": true,
+    "admin_alerts": true
+  },
+  "storage": {
+    "save_generated_images": true,
+    "max_storage_per_user": "100MB",
+    "cleanup_old_images": true,
+    "retention_days": 30
+  },
+  "analytics": {
+    "track_usage": true,
+    "track_errors": true,
+    "track_performance": true,
+    "generate_reports": true
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "custom_models": {
+    "enabled": true,
+    "models_path": "/Users/kuchimac/MisModelos",
+    "auto_load": true,
+    "preload_models": [
+      "kuchiuya_2000",
+      "marilyn_250",
+      "modelo_latina_250",
+      "pies_manos_250",
+      "textura_detalles_250"
+    ],
+    "model_cache_size": "10GB",
+    "gpu_memory_fraction": 0.8
+  },
+  "model_priorities": {
+    "realistic": [
+      "realvisxl_v4.0",
+      "juggernaut_reborn"
+    ],
+    "anime": [
+      "kuchiuya_2000",
+      "kuchiuyas_boy_500"
+    ],
+    "video": [
+      "flux_1_schnell"
+    ],
+    "upscaling": [
+      "realesrgan_x4plus",
+      "4x_ultrasharp"
+    ],
+    "anatomy": [
+      "pies_manos_250"
+    ],
+    "texture": [
+      "textura_detalles_250"
+    ]
+  },
+  "generation_settings": {
+    "default_steps": 30,
+    "default_cfg_scale": 7.5,
+    "default_sampler": "DPM++ 2M Karras",
+    "max_steps": 100,
+    "max_cfg_scale": 20.0,
+    "supported_samplers": [
+      "Euler",
+      "Euler a",
+      "LMS",
+      "Heun",
+      "DPM2",
+      "DPM2 a",
+      "DPM++ 2S a",
+      "DPM++ 2M",
+      "DPM++ 2M Karras",
+      "DPM++ 2M SDE Karras",
+      "DPM++ 2M SDE Exponential",
+      "DPM++ SDE",
+      "DPM++ SDE Karras",
+      "DPM++ SDE Exponential",
+      "DPM fast",
+      "DPM adaptive",
+      "LMS Karras",
+      "DPM2 Karras",
+      "DPM2 a Karras",
+      "DPM++ 2S a Karras",
+      "DPM++ 2M SDE Karras",
+      "DPM++ 2M SDE Exponential",
+      "DPM++ SDE Karras",
+      "DPM++ SDE Exponential"
+    ]
+  },
+  "lora_settings": {
+    "default_strength": 0.8,
+    "default_model_strength": 0.8,
+    "max_strength": 1.5,
+    "min_strength": 0.0,
+    "auto_merge": true,
+    "merge_method": "weighted_sum"
+  },
+  "controlnet_settings": {
+    "enabled": true,
+    "preprocessors": {
+      "canny": {
+        "low_threshold": 100,
+        "high_threshold": 200
+      },
+      "depth": {
+        "model": "depth_anything_v2.0"
+      },
+      "inpaint": {
+        "model": "controlnet_inpaint_1.x_v1.1"
+      }
+    },
+    "default_strength": 1.0,
+    "default_guidance_start": 0.0,
+    "default_guidance_end": 1.0
+  },
+  "vae_settings": {
+    "auto_select": true,
+    "default_vae": "sdxl_vae_v1.0",
+    "fallback_vae": "flux_1_vae",
+    "tiled_decode": true,
+    "tile_size": 512
+  },
+  "upscaling_settings": {
+    "enabled": true,
+    "default_upscaler": "realesrgan_x4plus",
+    "fallback_upscaler": "4x_ultrasharp",
+    "auto_upscale": false,
+    "upscale_factor": 2,
+    "max_upscale_factor": 4,
+    "face_enhancement": true,
+    "background_enhancement": false
+  },
+  "quality_settings": {
+    "high_quality": {
+      "steps": 50,
+      "cfg_scale": 8.0,
+      "sampler": "DPM++ 2M Karras",
+      "upscale": true,
+      "face_enhancement": true
+    },
+    "medium_quality": {
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "sampler": "DPM++ 2M Karras",
+      "upscale": false,
+      "face_enhancement": false
+    },
+    "fast_generation": {
+      "steps": 20,
+      "cfg_scale": 7.0,
+      "sampler": "Euler a",
+      "upscale": false,
+      "face_enhancement": false
+    }
+  },
+  "prompt_templates": {
+    "russian_model": {
+      "positive": "beautiful russian woman, pale skin, blue eyes, blonde hair, elegant, professional photo, high quality, detailed",
+      "negative": "low quality, blurry, distorted, ugly, deformed, bad anatomy, watermark, signature"
+    },
+    "ukrainian_model": {
+      "positive": "beautiful ukrainian woman, fair skin, green eyes, brown hair, natural beauty, professional photo, high quality, detailed",
+      "negative": "low quality, blurry, distorted, ugly, deformed, bad anatomy, watermark, signature"
+    },
+    "anime_style": {
+      "positive": "anime style, beautiful character, detailed, high quality, masterpiece, best quality",
+      "negative": "low quality, blurry, distorted, ugly, deformed, bad anatomy, watermark, signature"
+    },
+    "realistic_style": {
+      "positive": "photorealistic, professional photography, high quality, detailed, sharp focus, natural lighting",
+      "negative": "low quality, blurry, distorted, ugly, deformed, bad anatomy, watermark, signature, painting, drawing"
+    }
+  },
+  "style_presets": {
+    "photorealistic": {
+      "description": "Fotos realistas de alta calidad",
+      "base_model": "realvisxl_v4.0",
+      "lora_models": ["textura_detalles_250"],
+      "steps": 40,
+      "cfg_scale": 8.0,
+      "sampler": "DPM++ 2M Karras"
+    },
+    "anime": {
+      "description": "Estilo anime japonés",
+      "base_model": "juggernaut_reborn",
+      "lora_models": ["kuchiuya_2000", "kuchiuyas_boy_500"],
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "sampler": "DPM++ 2M Karras"
+    },
+    "cinematic": {
+      "description": "Estilo cinematográfico",
+      "base_model": "flux_1_schnell",
+      "lora_models": ["textura_detalles_250"],
+      "steps": 50,
+      "cfg_scale": 8.5,
+      "sampler": "DPM++ 2M SDE Karras"
+    },
+    "artistic": {
+      "description": "Estilo artístico y creativo",
+      "base_model": "realvisxl_v4.0",
+      "lora_models": ["textura_detalles_250", "pies_manos_250"],
+      "steps": 35,
+      "cfg_scale": 7.0,
+      "sampler": "DPM++ 2M Karras"
+    }
+  },
+  "advanced_settings": {
+    "clip_skip": 1,
+    "restore_faces": true,
+    "tiling": false,
+    "hires_fix": true,
+    "hires_steps": 10,
+    "hires_denoising": 0.6,
+    "hires_upscaler": "realesrgan_x4plus",
+    "refiner_enabled": false,
+    "refiner_checkpoint": "",
+    "refiner_switch_at": 0.8,
+    "refiner_strength": 0.8
+  },
+  "performance_settings": {
+    "batch_size": 1,
+    "max_batch_size": 4,
+    "memory_efficient": true,
+    "attention_slicing": true,
+    "vae_slicing": true,
+    "sequential_cpu_offload": false,
+    "cpu_offload": false,
+    "model_cpu_offload": false,
+    "enable_attention_slicing": true,
+    "enable_vae_slicing": true,
+    "enable_vae_tiling": true,
+    "enable_model_cpu_offload": false,
+    "enable_sequential_cpu_offload": false
+  },
+  "monitoring": {
+    "enable_logging": true,
+    "log_level": "INFO",
+    "performance_metrics": true,
+    "memory_usage": true,
+    "gpu_utilization": true,
+    "generation_time": true,
+    "error_tracking": true
+  }
+}
