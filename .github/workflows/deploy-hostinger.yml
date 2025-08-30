@@ -1,0 +1,22 @@
+name: Deploy (Hostinger)
+on:
+  workflow_dispatch:
+    inputs:
+      protocol:
+        description: ftp | sftp | scp
+        default: sftp
+        required: true
+jobs:
+  deploy:
+    uses: panacea-icono/codex-github/.github/workflows/reusable-deploy-hostinger.yml@main
+    with:
+      protocol: ${{ inputs.protocol }}
+      build: ""
+      artifact_path: ./
+    secrets:
+      HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+      HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+      HOSTINGER_PASSWORD: ${{ secrets.HOSTINGER_PASSWORD }}
+      HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+      HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+      HOSTINGER_REMOTE_DIR: ${{ secrets.HOSTINGER_REMOTE_DIR }}
